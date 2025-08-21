@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lee Riche Invest</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f2fa;
+    color: #333;
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #ff9ce3, #a18cd1);
+    color: white;
+    text-align: center;
+    padding: 4rem 1rem 6rem 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 5px solid rgba(255,255,255,0.8);
+    object-fit: cover;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    margin-bottom: 1rem;
+  }
+  header h1 { font-size: 2.8rem; font-weight: 700; margin-bottom: 0.5rem; text-shadow: 1px 1px 5px rgba(0,0,0,0.2); }
+  header p { font-size: 1.2rem; opacity: 0.9; }
+
+  main { max-width: 1000px; margin: -5rem auto 2rem auto; padding: 0 1rem; }
+  .section {
+    background: white;
+    border-radius: 2rem;
+    padding: 2rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transform: translateY(50px);
+    opacity: 0;
+    transition: all 1s ease;
+  }
+  .section.visible { transform: translateY(0); opacity:1; }
+  .section h2 { color: #a18cd1; font-size: 2rem; margin-bottom: 1rem; text-align: center; }
+  .section p { font-size: 1rem; text-align: center; color: #555; }
+
+  .btn {
+    display: inline-block;
+    margin: 1rem 0.5rem;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    border-radius: 50px;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(45deg, #ff9ce3, #a18cd1);
+    transition: all 0.3s ease;
+  }
+  .btn:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+
+  .testimonials-container { position: relative; max-width: 90%; margin: 0 auto 3rem auto; overflow: hidden; border-radius: 2rem; }
+  .testimonial-slide { display: flex; transition: transform 0.5s ease; }
+  .testimonial {
+    min-width: 100%;
+    background: #f7f3ff;
+    padding: 2rem;
+    border-radius: 2rem;
+    text-align: center;
+    font-style: italic;
+    font-size: 1rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    display: none;
+  }
+
+  #signup-form input { width:100%; padding:0.75rem; margin:0.5rem 0; border-radius:8px; border:1px solid #ccc; }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: #f7f3ff;
+    color: #555;
+    border-radius: 2rem 2rem 0 0;
+    margin-top: 2rem;
+  }
+
+  .whatsapp-float, #music-btn {
+    position: fixed;
+    right: 1.5rem;
+    padding: 0.8rem;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    cursor: pointer;
+    z-index: 1000;
+  }
+  .whatsapp-float { bottom: 1.5rem; background: #25D366; }
+  #music-btn { bottom: 6rem; background: #a18cd1; }
+
+  @media(max-width:768px){ header h1{ font-size:2rem; } header p{ font-size:1rem; } .section h2{ font-size:1.8rem; } }
+  @media(max-width:480px){ header img{ width:120px;height:120px; } .section h2{ font-size:1.5rem; } }
+
+</style>
+</head>
+<body>
+
+<audio id="bg-music" loop>
+  <source src="musique.mp3" type="audio/mpeg">
+</audio>
+<button id="music-btn">🎵 Jouer / Pause</button>
+
+<header>
+  <img src="https://i.postimg.cc/VvSCKqd9/FB-IMG-17514791808170503.jpg" alt="Photo de Israël">
+  <h1>Lee Riche Invest 🌸</h1>
+  <p>Investissez intelligemment et grandissez dans un espace inspirant 🚀</p>
+</header>
+
+<main>
+  <div class="section">
+    <h2>✨ À propos</h2>
+    <p>Lee Riche Invest accompagne les jeunes investisseurs du Bénin. Notre mission : vous aider à faire croître votre argent avec intelligence et sécurité.</p>
+  </div>
+
+  <div class="section">
+    <h2>📈 Nos Services</h2>
+    <p>💰 Conseils personnalisés<br>🎓 Formations pratiques<br>🚀 Opportunités rentables</p>
+  </div>
+
+  <div class="section">
+    <h2>🤝 Rejoins-nous</h2>
+    <a href="https://wa.me/2290140615372" class="btn">💬 WhatsApp</a>
+    <a href="mailto:contact@leericheinvest.com" class="btn">📧 Email</a>
+  </div>
+
+  <div class="section" id="inscription">
+    <h2>📝 Inscription</h2>
+    <p>Inscris-toi et rejoins notre communauté sur WhatsApp !</p>
+    <form id="signup-form" style="max-width:400px;margin:1rem auto;">
+      <input type="text" id="name" placeholder="Ton nom" required>
+      <input type="tel" id="whatsapp" placeholder="Ton numéro WhatsApp" required>
+      <button type="submit" class="btn" style="width:100%;">S’inscrire</button>
+    </form>
+  </div>
+
+  <div class="testimonials-container section">
+    <div class="testimonial-slide" id="testimonial-slide">
+      <div class="testimonial">"Grâce à Lee Riche Invest, j'ai doublé mes investissements en 3 mois !"</div>
+      <div class="testimonial">"Formation très claire et conseils pratiques. Je recommande !"</div>
+      <div class="testimonial">"L'accompagnement personnalisé m'a vraiment aidé à comprendre le marché."</div>
+      <div class="testimonial">"Une plateforme colorée et motivante, idéale pour débuter dans l'investissement."</div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2025 Lee Riche Invest. Tous droits réservés.
+</footer>
+
+<a href="https://wa.me/2290140615372" class="whatsapp-float" target="_blank">💬</a>
+
+<script>
+  // Fade-in sections
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, {threshold:0.2});
+  sections.forEach(section => observer.observe(section));
+
+  // Musique
+  const musicBtn = document.getElementById('music-btn');
+  const bgMusic = document.getElementById('bg-music');
+  musicBtn.addEventListener('click', ()=>{
+    if(bgMusic.paused){ bgMusic.play(); musicBtn.textContent='⏸️ Pause'; }
+    else{ bgMusic.pause(); musicBtn.textContent='🎵 Jouer'; }
+  });
+  window.addEventListener('load', ()=>{ bgMusic.play().catch(()=>{}); });
+
+  // Formulaire inscription vers WhatsApp
+  const form = document.getElementById('signup-form');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const whatsappNumber = document.getElementById('whatsapp').value.trim();
+    if(name && whatsappNumber){
+      const message = `Nouvelle inscription:%0ANom: ${name}%0ANuméro: ${whatsappNumber}`;
+      const myNumber = "2290140615372"; // Ton numéro WhatsApp
+      const url = `https://wa.me/${myNumber}?text=${message}`;
+      window.open(url,"_blank");
+      const groupLink = "https://chat.whatsapp.com/CfKcRu4kM7VIbJYGWTXy4M?mode=ac_t";
+      window.location.href = groupLink;
+    }
+  });
+
+  // Slider témoignages
+  const slides = document.querySelectorAll('.testimonial-slide > .testimonial');
+  let currentSlide = 0;
+  slides[currentSlide].style.display = "block";
+  setInterval(()=>{
+    slides[currentSlide].style.display = "none";
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].style.display = "block";
+  },4000);
+</script>
+
+</body>
+</html>
